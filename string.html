@@ -1,0 +1,84 @@
+<!-- Trevor Sparks Jan 28, 2026-->
+ <!-- This declares a html file-->
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Welcome to sign up page</title>
+        <!-- This links to the CSS stylesheet -->
+        <link rel="stylesheet" href="string.css">
+        <!-- This links to the JavaScript file -->
+        <script src="string.js" defer></script>
+    </head>
+    <body>
+        <h1>Sign Up</h1>
+        <!-- This form is for user sign up -->
+        <form action="/signup" method="POST">
+            <label for="firstname">First Name:</label>
+            <input type="text" id="firstname" name="firstname" required>
+            <br>
+            <!-- This is for the last name -->
+            <label for="lastname">Last Name:</label>
+            <input type="text" id="lastname" name="lastname" required>
+            <br>
+            <br>
+            <!-- This button validates the first and last name inputs -->
+            <button type="button" onclick="inputvalidation()">Validate First Name and Last Name</button>
+            <button onclick="combineNames()">Combine Names</button>
+            <br>
+            <div id="outputArea"></div>
+            <br>
+            <!-- This displays the full name -->
+            <p>Full Name: <span id="fullNameDisplay"></span></p>
+            <label for="zipcode">Zip Code:</label>
+            <input type="text" id="zipcode" name="zipcode" required>
+            <br>
+            <button type="button" onclick="submit()">Submit</button>
+            <button type="button" onclick="zipcodevalidation()">Validate Zip Code</button>
+        </form>
+        <script>
+            // This function validates first and last names
+            function inputvalidation()
+            {
+                const inputElement = document.getElementById("firstname");
+                const outputArea = document.getElementById("outputArea");
+                const variable = inputElement.value;
+            if (variable.length > 20) 
+            {
+                outputArea.textContent = 'WARNING: Input has more than 20 characters. Cannot proceed.';
+                outputArea.style.color = 'red';
+                return; 
+            }
+                outputArea.textContent = 'Input is valid. You may proceed.';
+                outputArea.style.color = 'green';
+            }
+            // This function validates the zip code
+            function zipcodevalidation()
+            {
+                const inputElement = document.getElementById("zipcode");
+                const outputArea = document.getElementById("outputArea");
+                const variable = inputElement.value;
+
+            if (variable.length > 5) 
+            {
+                outputArea.textContent = 'WARNING: Input has more than 5 characters. Cannot proceed.';
+                outputArea.style.color = 'red';
+                return; 
+            }
+                outputArea.textContent = 'Input is valid. You may proceed.';
+                outputArea.style.color = 'green';
+            }
+            // this give the secret message if you enter the correct input
+            if (true) 
+            {
+                document.write("<p>this is a secret message</p>");
+            }
+            else
+            {
+                return;
+            }
+
+        </script>
+    </body>
+</html>
